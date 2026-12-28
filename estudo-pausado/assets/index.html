@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITULO DA PAGINA</title>
+<meta name="claude:search" content="DESCRICAO DA PAGINA">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:dark;--b:#1f3a31;--b2:#18302a;--giz:#f4f1e6;--am:#ffd23f;--ve:#ff9a86;--az:#9ad7ee;--dim:#b9c9bf;--ln:#47655a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--b);color:var(--giz);font:18px/1.55 Figtree,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow-x:clip}
+header,footer{background:var(--b2);padding:10px max(3vw,16px);display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+#nav{display:flex;gap:4px;overflow-x:auto}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--giz);background:none;color:var(--giz);border-radius:6px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+#nav button{border-color:transparent;flex:none;padding:0 12px}#nav .on{background:var(--am);color:#18302a}
+.go{background:var(--am);border-color:var(--am);color:#18302a}.mk{border-color:var(--ve);color:var(--ve)}
+button:disabled{opacity:.4;cursor:default}#pr{min-width:170px}#n{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums}
+main{overflow-y:auto;padding:clamp(20px,4vw,52px) max(3vw,16px)}
+.in{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 56px;align-items:center}.in.so{grid-template-columns:minmax(0,760px)}
+h1{font:700 clamp(28px,3.8vw,42px)/1.15 Kalam,cursive;margin:0 0 18px;color:var(--am)}h1.q{color:var(--ve)}
+.m{font-size:clamp(22px,2.6vw,30px);overflow-x:auto;overflow-y:hidden;padding:8px 0;margin-bottom:10px}
+.d{font:400 21px/1.55 Kalam,cursive;margin:0}.d .base,.ex .base{margin:4px 0}
+.ex{background:var(--b2);border-radius:6px;padding:14px 18px;color:var(--az);margin-top:20px}
+.new{animation:giz .7s ease-out}@keyframes giz{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px 0 -10px 0)}}
+svg{display:block;width:100%;max-width:400px;height:auto;margin:auto;overflow:visible}svg text{font:400 19px Kalam,cursive;fill:var(--giz);stroke:var(--b);stroke-width:7px;paint-order:stroke;stroke-linejoin:round}
+.l{fill:none;stroke:var(--giz);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.am{stroke:var(--am)}.ve{stroke:var(--ve)}.az{stroke:var(--az)}.ei{fill:none;stroke:var(--dim);stroke-width:1.5}
+.fa{fill:rgb(255 210 63/.35)}.fv{fill:rgb(255 154 134/.4)}.fz{fill:rgb(154 215 238/.35)}
+pre{font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--b2);border-radius:6px;padding:14px 18px;margin:0 0 16px;overflow-x:auto}code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--b2);border-radius:4px;padding:2px 6px}
+.te{font:700 clamp(21px,2.4vw,27px)/1.35 Kalam,cursive;margin:0 0 14px}
+.op{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:760px){.in{grid-template-columns:minmax(0,1fr)}#fig{max-width:290px;width:100%;margin:auto}footer button{flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><strong id="ti"></strong><div id="nav" role="navigation" aria-label="Partes"></div><span id="n"></span></header>
+<main id="tela"><div class="in" id="in"><div id="c" aria-live="polite"></div><div id="fig"></div></div></main>
+<footer><button id="vo"></button><button id="pr" class="go"></button><button id="ne"></button><button id="rv"></button></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+// gráfico de uma função, para usar em "desenho"
+const grafico=(f,x0,x1,y0,y1,d='Gráfico')=>{const X=x=>20+(x-x0)/(x1-x0)*360,Y=y=>280-(y-y0)/(y1-y0)*260;let p='',up=1;for(let i=0;i<=300;i++){const x=x0+(x1-x0)*i/300,y=f(x);if(!(y>=y0&&y<=y1)){up=1;continue}p+=(up?'M':'L')+X(x).toFixed(1)+' '+Y(y).toFixed(1);up=0}
+return `<svg viewBox="0 0 400 300" role="img" aria-label="${d}"><path class="ei" d="${y0<=0&&y1>=0?`M20 ${Y(0)}H380`:''}${x0<=0&&x1>=0?`M${X(0)} 20V280`:''}"/><path class="l am" d="${p}"/></svg>`};
+</script>
+<script src="cartoes.js"></script>
+<script>{
+const $=i=>document.getElementById(i),D=window.CARTOES,B=D.botoes,G=D.partes;
+const E=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K=m=>window.katex?katex.renderToString('\\displaystyle '+m,{throwOnError:false}):E(m);
+const T=s=>s.split(/(`[^`]*`|(?<!\\)\$(?:\\.|[^$\\])+\$)/).map(x=>x[0]=='`'&&x.length>1?`<code>${E(x.slice(1,-1))}</code>`:x[0]=='$'&&x.length>2?K(x.slice(1,-1)):E(x.replace(/\\\$/g,'$'))).join('');
+const F=G.flatMap((g,i)=>g.cartoes.map((c,j)=>({g:i,id:i+'.'+j,q:'pergunta' in c,c}))),chave='estudo-pausado:'+D.id;
+let S={i:0,r:[]};try{S={...S,...JSON.parse(localStorage.getItem(chave)||'{}')}}catch(e){}
+S.i=Math.min(Math.max(0,S.i|0),F.length);let ab=false,rs=false;$('ti').textContent=D.titulo;$('vo').textContent=B.voltar;
+const meio=(c,nv)=>c.formula?`<div class="m${nv}">${K(c.formula)}</div>`:c.codigo?`<pre class="${nv.trim()}">${E(c.codigo)}</pre>`:c.termo?`<p class="te${nv}">${T(c.termo)}</p>`:'';
+const show=nv=>{const f=F[S.i],c=f&&f.c,a=nv?' new':'';try{localStorage.setItem(chave,JSON.stringify(S))}catch(e){}
+let h,fig='';if(!f)h=`<h1>${B.fim}</h1><p class="d">${S.r.length?B.lista:B.vazio}</p><div class="op">${S.r.map(id=>{const k=F.findIndex(x=>x.id==id);return k<0?'':`<button data-k="${k}">${T(F[k].q?F[k].c.pergunta:F[k].c.titulo)}</button>`}).join('')}</div>`;
+else if(f.q){h=`<h1 class="q">${B.vez}</h1>${meio(c,'')}<p class="d">${T(c.pergunta)}</p>${ab?`<div class="ex">${T(c.pista)}</div>`:''}${rs?`<div class="d new" style="margin-top:22px;color:var(--am)">${T(c.resposta)}</div>`:''}`;fig=rs&&c.desenhoResposta||c.desenho||''}
+else{h=`<h1>${T(c.titulo)}</h1>${meio(c,a)}<p class="d${a}">${T(c.texto)}</p>${ab?`<div class="ex">${T(c.outro)}</div>`:''}`;fig=c.desenho||''}
+$('c').innerHTML=h;$('fig').innerHTML=fig;$('in').className='in'+(fig?'':' so');
+$('nav').innerHTML=G.map((g,i)=>`<button data-g="${i}" class="${f&&f.g==i?'on':''}">${E(g.nome)}</button>`).join('');
+const n=f?F.filter(x=>x.g==f.g):[];$('n').textContent=f?`${n.indexOf(f)+1} ${B.de} ${n.length}`:'';
+$('vo').disabled=!S.i;$('pr').disabled=!f;$('pr').textContent=f&&f.q&&!rs?B.resposta:B.proximo;
+$('ne').disabled=!f;$('ne').textContent=f&&f.q?B.pista:B.duvida;$('ne').setAttribute('aria-expanded',ab);
+const m=!!f&&S.r.includes(f.id);$('rv').disabled=!f;$('rv').className=m?'mk':'';$('rv').textContent=m?B.marcado:B.rever;$('rv').setAttribute('aria-pressed',m)};
+const vai=k=>{S.i=Math.min(Math.max(0,k),F.length);ab=rs=false;show(true);$('tela').scrollTop=0;const o=$('nav').querySelector('.on');o&&o.scrollIntoView({block:'nearest',inline:'nearest'})};
+const px=()=>{const f=F[S.i];if(!f)return;if(f.q&&!rs){rs=true;show(false)}else vai(S.i+1)};
+$('pr').onclick=px;$('vo').onclick=()=>vai(S.i-1);$('ne').onclick=()=>{ab=!ab;show(false)};
+$('rv').onclick=()=>{const id=F[S.i].id;S.r=S.r.includes(id)?S.r.filter(x=>x!=id):[...S.r,id];show(false)};
+$('nav').onclick=e=>{const b=e.target.closest('button');b&&vai(F.findIndex(x=>x.g==b.dataset.g))};
+$('c').onclick=e=>{const b=e.target.closest('button');b&&vai(+b.dataset.k)};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();px()}else if(e.key=='ArrowLeft'){e.preventDefault();vai(S.i-1)}});
+vai(S.i);
+}</script></body></html>
